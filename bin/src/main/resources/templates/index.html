@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Blood Bank Home</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+        if (!localStorage.getItem("loggedIn")) {
+          window.location.href = "login.html";
+        }
+    </script>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Blood Bank Management System</h1>
+    </header>
+
+    <nav class="navbar">
+        <a href="donors.html">💉 Donors</a>
+
+        <a href="#" onclick="logout()">🚪 Logout</a>
+    </nav>
+
+    <main>
+        <p>Welcome to the Blood Bank Management System. Use the navigation above to manage donors and blood stock data.</p>
+    </main>
+</div>
+
+<script>
+    function logout() {
+      localStorage.removeItem("loggedIn");
+      window.location.href = "login.html";
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Blood Stock</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+        if (!localStorage.getItem("loggedIn")) {
+          window.location.href = "login.html";
+        }
+    </script>
+</head>
+<body>
+<h2>Blood Stock</h2>
+<form onsubmit="addStock(event)">
+    <input type="text" id="stockGroup" placeholder="Blood Group (A+, O-, etc.)" required />
+    <input type="number" id="unitsAvailable" placeholder="Units Available" required />
+    <button type="submit">Add/Update Stock</button>
+</form>
+
+<h3>Current Blood Stock</h3>
+<ul id="stockList"></ul>
+
+<script src="script.js"></script>
+</body>
+</html>

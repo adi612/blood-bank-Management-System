@@ -1,0 +1,59 @@
+<!-- donors.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Donor Management</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+        if (!localStorage.getItem("loggedIn")) {
+          window.location.href = "login.html";
+        }
+    </script>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Donor Management</h1>
+    </header>
+
+    <form onsubmit="addDonor(event)" class="donor-form">
+        <input type="text" id="name" placeholder="Name" required />
+        <input type="text" id="bloodGroup" placeholder="Blood Group" required />
+        <input type="text" id="contact" placeholder="Contact" required />
+        <input type="date" id="lastDonationDate" required />
+        <button type="submit">Add Donor</button>
+    </form>
+
+    <h3>All Donors</h3>
+    <table class="styled-table">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Blood Group</th>
+            <th>Contact</th>
+            <th>Last Donation Date</th>
+        </tr>
+        </thead>
+        <tbody id="donorList"></tbody>
+    </table>
+
+    <h3>Search Donors by Blood Group</h3>
+    <input type="text" id="searchGroup" placeholder="Enter Blood Group" />
+    <button onclick="searchDonors()">Search</button>
+    <table class="styled-table">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Blood Group</th>
+            <th>Contact</th>
+            <th>Last Donation Date</th>
+        </tr>
+        </thead>
+        <tbody id="searchResults"></tbody>
+    </table>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
